@@ -1,4 +1,3 @@
-
 const CX = 460;
 const CY = 460;
 
@@ -178,8 +177,10 @@ function calculateMatrix() {
 
     const blueOuter = sum22(leftCenterInner, topCenterInner);
     const blueCenter = sum22(leftEdgeInner, topEdgeInner);
-    const yellowCenter = sum22(rightEdgeInner, bottomEdgeInner);
-    const orangeOuter = sum22(rightCenterInner, bottomCenterInner);
+
+    // Порядок в правом нижнем луче к bottom (17): сначала 6, затем 5, затем 17
+    const firstInBR = sum22(rightCenterInner, bottomCenterInner);
+    const secondInBR = sum22(rightEdgeInner, bottomEdgeInner);
 
     const resultEl = document.getElementById('resultString');
     if (resultEl) {
@@ -227,24 +228,24 @@ function calculateMatrix() {
     addText(460, 632.5, bottomCenterInner, 'inner-text');
 
     // Узлы строго на диагоналях
-    addText(300, 300, diagOuterTL, 'inner-text');
-    addText(332, 332, diagTL, 'inner-text');
-    addText(620, 300, diagOuterTR, 'inner-text');
-    addText(588, 332, diagTR, 'inner-text');
-    addText(300, 620, diagOuterBL, 'inner-text');
-    addText(332, 588, diagBL, 'inner-text');
-    addText(620, 620, diagOuterBR, 'inner-text');
-    addText(588, 588, diagBR, 'inner-text');
+    addText(285, 285, diagOuterTL, 'inner-text');
+    addText(315, 315, diagTL, 'inner-text');
+    addText(635, 285, diagOuterTR, 'inner-text');
+    addText(605, 315, diagTR, 'inner-text');
+    addText(285, 635, diagOuterBL, 'inner-text');
+    addText(315, 605, diagBL, 'inner-text');
+    addText(635, 635, diagOuterBR, 'inner-text');
+    addText(605, 605, diagBR, 'inner-text');
 
     // Два зеленых кружка справа от центра
     addText(532.5, 460, centerRight1, 'inner-text');
     addText(572.5, 460, centerRight2, 'inner-text');
 
-    // Узлы на диагоналях ближе к центру
-    addText(362.5, 362.5, blueOuter, 'inner-text');
-    addText(391.25, 391.25, blueCenter, 'inner-text');
-    addText(516.25, 516.25, yellowCenter, 'inner-text');
-    addText(545, 545, orangeOuter, 'inner-text');
+    // Узлы на пересечениях диагоналей с поперечными линиями
+    addText(346.25, 346.25, blueOuter, 'inner-text');
+    addText(373.75, 373.75, blueCenter, 'inner-text');
+    addText(546.25, 546.25, firstInBR, 'inner-text');
+    addText(573.75, 573.75, secondInBR, 'inner-text');
 }
 
 window.addEventListener('DOMContentLoaded', calculateMatrix);
