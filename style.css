@@ -1,0 +1,232 @@
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #555;
+        }
+
+        /* Шапка сайта */
+        .site-header {
+            flex-shrink: 0;
+            width: 100%;
+            background-color: #faf8f4;
+            border-bottom: 1px solid #ece6da;
+            padding: 18px 24px;
+        }
+        .header-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .site-logo {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            color: #4a453e;
+            text-decoration: none;
+        }
+        .site-subtitle {
+            font-size: 13px;
+            color: #8c8478;
+        }
+
+        .page-content {
+            width: 100%;
+            flex: 1 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 36px 20px 60px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .header input,
+        .header button {
+            padding: 11px 14px;
+            font-size: 16px;
+            margin: 5px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        .header button {
+            background-color: #f0e6d2;
+            color: #555;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .matrix-container {
+            width: 100%;
+            max-width: 960px;
+            position: relative;
+        }
+        svg {
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        /* Цвета и стили линий */
+        .line-main {
+            stroke: #e0e0e0;
+            stroke-width: 1.7;
+            fill: none;
+        }
+        .line-dash {
+            stroke: #d0d0d0;
+            stroke-width: 1.2;
+            stroke-dasharray: 5, 5;
+            fill: none;
+        }
+        .ring-line {
+            stroke: #e6dfd5;
+            stroke-width: 1.3;
+            fill: none;
+        }
+        .ring-dot-solid {
+            fill: #c8bfb2;
+        }
+        .ring-dot-hollow {
+            fill: #ffffff;
+            stroke: #c8bfb2;
+            stroke-width: 1.3;
+        }
+
+        /* Цвета кругов (пастельные) */
+        .c-center { fill: #e3ede1; } /* Зеленый */
+        .c-top { fill: #e1e8f0; }    /* Голубой */
+        .c-left { fill: #f5f0e6; }   /* Бежевый */
+        .c-right { fill: #f5e6e6; }  /* Розовый */
+        .c-bottom { fill: #f5e6e6; } /* Розовый */
+        .c-corner { fill: #f5f0e6; } /* Бежевый */
+        .c-blue-node { fill: #dbe7f0; }
+        .c-yellow-node { fill: #f7e9b5; }
+        .c-orange-node { fill: #f7d4b2; }
+
+        /* Шрифты */
+        text.main-text {
+            font-size: 27px;
+            font-weight: 400;
+            fill: #666;
+            text-anchor: middle;
+            dominant-baseline: central;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        text.small-text {
+            font-size: 17px;
+            font-weight: 400;
+            fill: #888;
+            text-anchor: middle;
+            dominant-baseline: central;
+        }
+        text.inner-text {
+            font-size: 13px;
+            font-weight: 600;
+            fill: #888;
+            text-anchor: middle;
+            dominant-baseline: central;
+        }
+        text.ring-num {
+            font-size: 13px;
+            font-weight: 400;
+            fill: #777;
+            text-anchor: middle;
+            dominant-baseline: central;
+        }
+        text.ring-num-bold {
+            font-size: 13.5px;
+            font-weight: 700;
+            fill: #555;
+            text-anchor: middle;
+            dominant-baseline: central;
+        }
+        text.ring-age-label {
+            font-size: 10.5px;
+            font-weight: 400;
+            fill: #999;
+            text-anchor: middle;
+            dominant-baseline: central;
+        }
+        text.lineage-label {
+            font-size: 12px;
+            font-weight: 400;
+            fill: #b8afa3;
+            letter-spacing: 0.4px;
+        }
+
+        /* Подвал в стиле референса (только защита прав и соцсети) */
+        .site-footer {
+            flex-shrink: 0;
+            width: 100%;
+            background-color: #2c2b29;
+            color: #e8e2d5;
+            padding: 36px 24px;
+            border-top: 1px solid rgba(214, 194, 158, 0.18);
+        }
+        .footer-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .footer-rights {
+            font-size: 14px;
+            color: #d6cfc2;
+            letter-spacing: 0.3px;
+        }
+        .footer-socials {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .social-link {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #b89f72;
+            border-radius: 4px;
+            color: #d8c298;
+            text-decoration: none;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        .social-link:hover {
+            background-color: #b89f72;
+            color: #2c2b29;
+        }
+        .social-link svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        @media (max-width: 600px) {
+            .header-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }

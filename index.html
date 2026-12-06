@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Матрица Судьбы</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="site-logo" href="#">Матрица судьбы</a>
+            <span class="site-subtitle">Онлайн-калькулятор</span>
+        </div>
+    </header>
+
+    <div class="page-content">
+        <div class="header">
+            <input type="date" id="birthDate" value="1994-07-08">
+            <button onclick="calculateMatrix()">Рассчитать</button>
+        </div>
+
+        <div class="matrix-container">
+            <svg id="matrixSvg" viewBox="0 0 920 920">
+                <!-- Динамический слой внешнего кольца -->
+                <g id="outerRingLayer"></g>
+
+                <!-- Динамический слой линий и каналов -->
+                <g id="linesLayer"></g>
+
+                <!-- Большие круги -->
+                <circle cx="460" cy="460" r="56" class="c-center" />
+                <circle cx="460" cy="160" r="47" class="c-top" />
+                <circle cx="160" cy="460" r="47" class="c-left" />
+                <circle cx="760" cy="460" r="47" class="c-right" />
+                <circle cx="460" cy="760" r="47" class="c-bottom" />
+
+                <!-- Два зеленых кружка справа от центра -->
+                <circle cx="532.5" cy="460" r="15" class="c-center" />
+                <circle cx="572.5" cy="460" r="15" class="c-center" />
+
+                <!-- Малые круги (углы квадрата) -->
+                <circle cx="247.5" cy="247.5" r="35" class="c-corner" />
+                <circle cx="672.5" cy="247.5" r="35" class="c-corner" />
+                <circle cx="247.5" cy="672.5" r="35" class="c-corner" />
+                <circle cx="672.5" cy="672.5" r="35" class="c-corner" />
+
+                <!-- Узлы строго на диагоналях между углами квадрата и центром -->
+                <circle cx="300" cy="300" r="17.5" class="c-corner" />
+                <circle cx="332" cy="332" r="18" class="c-corner" />
+
+                <circle cx="620" cy="300" r="17.5" class="c-corner" />
+                <circle cx="588" cy="332" r="18" class="c-corner" />
+
+                <circle cx="300" cy="620" r="17.5" class="c-corner" />
+                <circle cx="332" cy="588" r="18" class="c-corner" />
+
+                <circle cx="620" cy="620" r="17.5" class="c-corner" />
+                <circle cx="588" cy="588" r="18" class="c-corner" />
+
+                <!-- Узлы на диагоналях ближе к центру (с сохраненным отступом от центра) -->
+                <circle cx="362.5" cy="362.5" r="16" class="c-blue-node" />
+                <circle cx="391.25" cy="391.25" r="16" class="c-blue-node" />
+                <circle cx="516.25" cy="516.25" r="16" class="c-yellow-node" />
+                <circle cx="545" cy="545" r="16" class="c-orange-node" />
+
+                <!-- Слой подписей линий рода -->
+                <g id="lineageLayer"></g>
+
+                <!-- Слой для текста -->
+                <g id="numbersLayer"></g>
+            </svg>
+        </div>
+
+        <div style="margin-top: 24px; font-size: 22px; letter-spacing: 2px; color: #888;" id="resultString"></div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-rights">Все права защищены.</div>
+
+            <div class="footer-socials" aria-label="Социальные сети">
+                <!-- Telegram -->
+                <a class="social-link" href="https://t.me/matricematri" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M22 2L11 13"></path>
+                        <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+                    </svg>
+                </a>
+
+                
+
+                <!-- Instagram -->
+                <a class="social-link" href="https://www.instagram.com/zhan.matrica?avpt=MWw5b2NneDhpa2M5ZA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                </a>
+
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
