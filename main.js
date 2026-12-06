@@ -178,7 +178,7 @@ function calculateMatrix() {
     const blueOuter = sum22(leftCenterInner, topCenterInner);
     const blueCenter = sum22(leftEdgeInner, topEdgeInner);
 
-    // Порядок в правом нижнем луче к bottom (17): сначала 6, затем 5, затем 17
+    // Порядок в правом нижнем луче к bottom: сначала 6, затем 5, затем bottom
     const firstInBR = sum22(rightCenterInner, bottomCenterInner);
     const secondInBR = sum22(rightEdgeInner, bottomEdgeInner);
 
@@ -224,8 +224,10 @@ function calculateMatrix() {
     addText(460, 287.5, topCenterInner, 'inner-text');
     addText(687.5, 460, rightEdgeInner, 'inner-text');
     addText(632.5, 460, rightCenterInner, 'inner-text');
-    addText(460, 687.5, bottomEdgeInner, 'inner-text');
-    addText(460, 632.5, bottomCenterInner, 'inner-text');
+
+    // Нижняя вертикаль сверху вниз к bottom: сначала bottomEdgeInner (21), затем bottomCenterInner (7)
+    addText(460, 632.5, bottomEdgeInner, 'inner-text');
+    addText(460, 687.5, bottomCenterInner, 'inner-text');
 
     // Узлы строго на диагоналях
     addText(285, 285, diagOuterTL, 'inner-text');
